@@ -1,6 +1,6 @@
 # Swaralipi
 
-Offline Carnatic music notation editor in English and Kannada, based on Arun K's CMNT v1.4.
+Offline Carnatic music sheet creator in English and Kannada.
 
 ## Clone and open
 
@@ -26,4 +26,4 @@ Then go to <http://127.0.0.1:8765>.
 
 ## License
 
-GNU GPL v3 or later. Original engine copyright 2007 Arun K. See `LICENSE` and `NOTICE`.
+GNU GPL v3 or later. See `LICENSE` and `NOTICE`.
