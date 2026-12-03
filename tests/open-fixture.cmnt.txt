@@ -1,0 +1,4 @@
+Tala: Adi
+Heading: "Opened Fixture",bold,center,18
+S: s r g m p d n s'
+L: Sa Ri Ga Ma Pa Dha Ni Sā

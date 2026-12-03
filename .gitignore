@@ -1,0 +1,9 @@
+.hyperframes/
+.DS_Store
+node_modules/
+local-app.png
+
+# Ignore demo scratch/build files; keep only the final demo videos
+demo/*
+!demo/Swaralipi-Demo-1-Kanukontini-Book-40s.mp4
+!demo/Swaralipi-Demo-2-Gajananayutam-Grid-40s.mp4

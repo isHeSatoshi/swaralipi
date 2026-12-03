@@ -1,0 +1,43 @@
+CMNT Local
+==========
+
+Original work
+-------------
+Carnatic Music Notation Typesetter v1.4
+Copyright (C) 2007 Arun K
+http://arunk.freepgs.com/cmnt/newsong.html
+
+The original source headers license the work under GNU GPL version 3 or
+(at your option) any later version. The original license notices are retained
+in the vendored JavaScript files under vendor/cmnt/.
+
+Reused original components
+--------------------------
+- model.js: notation document model, raw parser, talas, durations, preferences
+- view.js: notation and paginated page renderer
+- toolbar.js and menu.js: legacy utility/base classes required by the renderer
+- fonts.js and gamakas.js: font and gamaka support
+- wiky.js: rich-heading conversion
+- cmtranslit_base.js, kt.js, tamil.js, english.js: transliteration
+- Seven gamaka images and two phrase-ending images
+
+Local rebuild and modifications
+-------------------------------
+The following are new in this local version:
+- index.html, styles.css, app.js, tests/, README.md, and start.sh
+- A dependency-free responsive editor and accessible dialogs
+- Live preview and browser-local drafts
+- Local File/Blob open, save, and standalone HTML export
+- Native HTMLAudioElement timing/highlighting and Web Audio synth preview
+- Input sanitizing for rendered rich headings and exported HTML
+- Embedded copies of the original tiny PNG assets for standalone export
+- Source-column alignment for swara, lyric, and timing rows
+- Compatibility overrides for standard table insertion and offline image detection
+- demo/: capture scripts, generated audio, and HyperFrames compositions for the
+  English and Kannada walkthrough videos
+
+The demo videos were composed with HyperFrames, copyright HeyGen, licensed under
+the Apache License 2.0 (see .hyperframes/LICENSE).
+
+The original remote analytics, PHP open/save endpoints, CodePress, dhtmlx toolbar,
+QuickTime, Windows Media Player, and unfinished graphical-editor shell are not used.

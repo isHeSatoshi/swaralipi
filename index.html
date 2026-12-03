@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Swaralipi — A simple, offline Carnatic music notation studio in English and Kannada.">
+  <title>Swaralipi · Carnatic Music Notation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b51e1e'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='serif' font-size='34' fill='white'%3ES%C4%81%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="easy" data-theme="light" data-lang="en">
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-new" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 11v6M9 14h6"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v2"/><path d="M3 7h18l-2 12H5z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+    <symbol id="i-assist" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.2 2c-1 .8-1.7 1.2-1.7 2.5M12 17h.01"/></symbol>
+    <symbol id="i-update" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+    <symbol id="i-align" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-keypad" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M12 9h.01M17 9h.01M7 13h.01M12 13h.01M17 13h.01M8 16h8"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  </svg>
+
+  <!-- Single calm unified top bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button class="brand-btn" id="libraryButton" type="button" title="Songs & Templates">
+        <span class="brand-mark" id="brandGlyph" aria-hidden="true">Sā</span>
+        <span class="brand-text">
+          <strong id="brandTitle">Swaralipi</strong>
+          <small id="activeSongLabel">sarali-varisai.cmnt.txt</small>
+        </span>
+        <svg class="chevron"><use href="#i-chevron"/></svg>
+      </button>
+
+      <div class="topbar-file-actions">
+        <button class="btn-ghost" id="newButton" type="button" title="New notation"><svg><use href="#i-new"/></svg><span data-i18n="newSong">New</span></button>
+        <button class="btn-ghost" id="openButton" type="button" title="Open file (Ctrl+O)"><svg><use href="#i-open"/></svg><span data-i18n="open">Open</span></button>
+        <button class="btn-ghost" id="saveButton" type="button" title="Save .cmnt.txt (Ctrl+S)"><svg><use href="#i-save"/></svg><span data-i18n="save">Save</span></button>
+      </div>
+    </div>
+
+    <nav class="mode-switch" role="tablist" aria-label="Workspace mode">
+      <button id="modeEasyBtn" type="button" role="tab" aria-selected="true" data-mode-btn="easy" data-i18n="modeEasy">Easy</button>
+      <button id="modeTextBtn" type="button" role="tab" aria-selected="false" data-mode-btn="text" data-i18n="modeText">Text</button>
+      <button id="modeScoreBtn" type="button" role="tab" aria-selected="false" data-mode-btn="score" data-i18n="modeScore">Score</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="playback-cluster">
+        <button class="btn-play" id="playButton" type="button" title="Play melody"><svg><use href="#i-play"/></svg><span data-i18n="play">Play</span></button>
+        <details class="popover-menu practice-menu" id="practiceMenu">
+          <summary class="btn-icon" id="practiceMenuBtn" title="Audio & Practice settings" aria-label="Audio & Practice settings">
+            <svg><use href="#i-sliders"/></svg>
+            <span class="tambura-indicator" id="tamburaIndicator" hidden></span>
+          </summary>
+          <div class="popover-panel practice-panel">
+            <div class="popover-title" data-i18n="practiceSettings">Audio &amp; Practice</div>
+            <label class="field-row">
+              <span data-i18n="raga">Raga</span>
+              <select id="ragaSelect" aria-label="Raga scale"></select>
+            </label>
+            <label class="field-row">
+              <span data-i18n="shruti">Shruti</span>
+              <select id="shrutiSelect" aria-label="Shruti">
+                <option value="220">A3 · 6 Kattai</option>
+                <option value="233.08">A♯3 · 6½</option>
+                <option value="246.94">B3 · 7 Kattai</option>
+                <option value="261.63" selected>C4 · 1 Kattai</option>
+                <option value="277.18">C♯4 · 1½</option>
+                <option value="293.66">D4 · 2 Kattai</option>
+                <option value="311.13">D♯4 · 2½</option>
+                <option value="329.63">E4 · 3 Kattai</option>
+                <option value="349.23">F4 · 4 Kattai</option>
+                <option value="392.00">G4 · 5 Kattai</option>
+              </select>
+            </label>
+            <label class="field-row">
+              <span data-i18n="tempo">Tempo</span>
+              <div class="tempo-inline">
+                <input id="tempoRange" type="range" min="40" max="180" value="80" aria-label="Tempo slider">
+                <input id="tempoInput" type="number" min="40" max="180" step="1" value="80" aria-label="Tempo in BPM">
+              </div>
+            </label>
+            <div class="practice-toggles">
+              <button class="toggle-chip" id="tamburaButton" type="button" aria-pressed="false">
+                <span class="chip-dot"></span><span data-i18n="tambura">Tambura drone</span>
+              </button>
+              <button class="toggle-chip" id="metronomeButton" type="button" aria-pressed="false">
+                <span class="chip-dot"></span><span data-i18n="metronome">Tala click</span>
+              </button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Interface language">
+        <button id="langEnBtn" type="button" class="active" data-ui-lang="en">EN</button>
+        <button id="langKnBtn" type="button" data-ui-lang="kn">ಕನ್ನಡ</button>
+      </div>
+
+      <details class="popover-menu export-menu" id="exportMenu">
+        <summary class="btn-ghost"><svg><use href="#i-export"/></svg><span data-i18n="export">Export</span></summary>
+        <div class="popover-panel export-panel">
+          <button type="button" id="exportSourceButton">
+            <strong data-i18n="exportSourceTitle">Notation source (.cmnt.txt)</strong>
+            <small data-i18n="exportSourceDesc">Editable plain text compatible with CMNT v1.4</small>
+          </button>
+          <button type="button" id="exportHtmlButton">
+            <strong data-i18n="exportHtmlTitle">Standalone HTML</strong>
+            <small data-i18n="exportHtmlDesc">Self-contained offline page with embedded marks</small>
+          </button>
+          <button type="button" id="exportPrintButton">
+            <strong data-i18n="exportPrintTitle">Print / Save PDF</strong>
+            <small data-i18n="exportPrintDesc">Clean print layout with score pages only</small>
+          </button>
+        </div>
+      </details>
+
+      <button class="btn-icon" id="printButton" type="button" title="Print / PDF" aria-label="Print"><svg><use href="#i-print"/></svg></button>
+      <button class="btn-icon" id="assistButton" type="button" title="Quick Guide (F1)" aria-label="Quick Guide"><svg><use href="#i-assist"/></svg></button>
+      <button class="btn-icon" id="themeButton" type="button" title="Toggle theme" aria-label="Toggle theme"><svg><use href="#i-theme"/></svg></button>
+      <button class="btn-icon" id="aboutButton" type="button" title="About" aria-label="About"><svg><use href="#i-info"/></svg></button>
+    </div>
+  </header>
+
+  <!-- Linked Audio bar (shown only when Audio: directive is present) -->
+  <section class="audio-panel" id="audioPanel" hidden aria-label="Linked audio">
+    <div>
+      <strong data-i18n="linkedRecording">Linked recording</strong>
+      <span id="audioUrlLabel"></span>
+    </div>
+    <audio id="linkedAudio" controls preload="metadata"></audio>
+    <button class="btn-outline" id="chooseAudioButton" type="button" data-i18n="useLocalAudio">Use local audio</button>
+    <input id="audioFileInput" type="file" accept="audio/*" hidden>
+  </section>
+
+  <!-- Main Workspace: Left = Compose / Edit, Right = Engraved Live Score -->
+  <main class="workspace-grid" id="workspaceGrid">
+    <section class="editor-pane" aria-label="Composer">
+      <!-- Inline Error Banner (shared by Easy and Text modes) -->
+      <div class="error-banner" id="errorBanner" role="alert" hidden>
+        <div class="error-body">
+          <strong data-i18n="errorTitle">Could not typeset yet</strong>
+          <p id="errorText"></p>
+        </div>
+        <button class="btn-inline" id="goToErrorButton" type="button" data-i18n="goToLine">Go to line</button>
+        <button class="btn-icon sm" id="dismissErrorButton" type="button" aria-label="Dismiss error"><svg><use href="#i-close"/></svg></button>
+      </div>
+
+      <!-- EASY MODE (Visual Card Composer) -->
+      <div class="easy-panel" id="easyPanel">
+        <div class="song-setup">
+          <div class="setup-row-main">
+            <input id="easyTitle" class="title-input" type="text" placeholder="Song title" aria-label="Song title">
+            <button class="btn-subtle sm" id="toggleMoreSettings" type="button" aria-expanded="false" data-i18n="moreSettings">Page &amp; Style</button>
+          </div>
+          <div class="setup-row-pills">
+            <label class="pill-field">
+              <span data-i18n="tala">Tala</span>
+              <select id="easyTala" aria-label="Tala"></select>
+            </label>
+            <label class="pill-field">
+              <span data-i18n="speed">Speed</span>
+              <select id="easySpeed" aria-label="Speed">
+                <option value="0">1 · Slow</option>
+                <option value="1" selected>2 · Medium</option>
+                <option value="2">3 · Fast</option>
+              </select>
+            </label>
+            <label class="pill-field">
+              <span data-i18n="scoreScript">Score script</span>
+              <select id="easyLanguage" aria-label="Score script">
+                <option value="english">English</option>
+                <option value="kannada">ಕನ್ನಡ (Kannada)</option>
+                <option value="tamil">தமிழ் (Tamil)</option>
+                <option value="telugu">తెలుగు (Telugu)</option>
+                <option value="sanskrit">संस्कृतम् (Sanskrit)</option>
+              </select>
+            </label>
+          </div>
+          <div class="setup-row-more" id="moreSettingsRow" hidden>
+            <label class="pill-field">
+              <span data-i18n="layout">Layout</span>
+              <select id="easyLayout">
+                <option value="Kriti">Kriti</option>
+                <option value="Varnam">Varnam</option>
+                <option value="Gitam">Gitam</option>
+              </select>
+            </label>
+            <label class="pill-field">
+              <span data-i18n="width">Width</span>
+              <select id="easyWidth">
+                <option value="Compact">Compact</option>
+                <option value="FullWidth">Full width</option>
+              </select>
+            </label>
+            <label class="pill-field">
+              <span data-i18n="orientation">Page</span>
+              <select id="easyOrientation">
+                <option value="Portrait">Portrait</option>
+                <option value="Landscape">Landscape</option>
+              </select>
+            </label>
+            <label class="pill-field">
+              <span data-i18n="speedMarks">Speed lines</span>
+              <select id="easySpeedMarks">
+                <option value="Below">Below</option>
+                <option value="Above">Above</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="easy-cards-scroll" id="easyCardsScroll">
+          <div class="easy-cards" id="easyCards"></div>
+          <div class="easy-add-bar">
+            <button class="btn-add primary" id="addPhraseBtn" type="button" data-i18n="addPhrase">+ Phrase</button>
+            <button class="btn-add" id="addSectionBtn" type="button" data-i18n="addSection">+ Section</button>
+            <button class="btn-add" id="addArohanaBtn" type="button" data-i18n="arohanaBtn">+ Arohana</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEXT MODE (Raw CMNT Editor) -->
+      <div class="text-panel" id="textPanel" hidden>
+        <div class="text-toolbar">
+          <span class="file-chip" id="fileName" title="Current file">sarali-varisai.cmnt.txt</span>
+          <span class="save-state" id="saveState">Saved locally</span>
+          <div class="text-toolbar-actions">
+            <button class="btn-subtle sm" id="alignButton" type="button" title="Align lyric and timing columns with swaras"><svg><use href="#i-align"/></svg><span data-i18n="align">Align</span></button>
+            <button class="btn-subtle sm" id="copyButton" type="button" title="Copy notation text"><svg><use href="#i-copy"/></svg><span data-i18n="copySource">Copy</span></button>
+            <button class="btn-subtle sm accent" id="updateButton" type="button" title="Typeset now (Ctrl+Enter)"><svg><use href="#i-update"/></svg><span data-i18n="typeset">Typeset</span></button>
+          </div>
+        </div>
+        <div class="editor-wrap">
+          <pre class="line-numbers" id="lineNumbers" aria-hidden="true">1</pre>
+          <textarea id="rawContents" aria-label="Carnatic notation source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+        </div>
+        <div class="editor-footer">
+          <label class="live-toggle"><input id="livePreviewInput" type="checkbox" checked><span data-i18n="livePreview">Live preview</span></label>
+          <span class="editor-stats">
+            <span id="cursorPosition">Ln 1, Col 1</span>
+            <span aria-hidden="true">·</span>
+            <span id="sourceStats">0 lines</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Docked Quick Swara & Gamaka Keypad (works in both Easy and Text modes) -->
+      <div class="keypad-dock" id="keypadDock">
+        <div class="keypad-bar">
+          <button class="btn-subtle sm" id="toggleKeypadBtn" type="button" aria-expanded="true">
+            <svg><use href="#i-keypad"/></svg><span data-i18n="keypad">Swara pad</span>
+          </button>
+          <div class="keypad-history">
+            <button class="btn-icon sm" id="undoButton" type="button" title="Undo (Ctrl+Z)" disabled><svg><use href="#i-undo"/></svg></button>
+            <button class="btn-icon sm" id="redoButton" type="button" title="Redo (Ctrl+Y)" disabled><svg><use href="#i-redo"/></svg></button>
+          </div>
+        </div>
+        <div class="keypad-keys" id="swaraKeypad">
+          <div class="keypad-row swaras-row">
+            <button type="button" class="key-swara" data-insert="s "><b>s</b><small>ಸ</small></button>
+            <button type="button" class="key-swara" data-insert="r "><b>r</b><small>ರಿ</small></button>
+            <button type="button" class="key-swara" data-insert="g "><b>g</b><small>ಗ</small></button>
+            <button type="button" class="key-swara" data-insert="m "><b>m</b><small>ಮ</small></button>
+            <button type="button" class="key-swara" data-insert="p "><b>p</b><small>ಪ</small></button>
+            <button type="button" class="key-swara" data-insert="d "><b>d</b><small>ದ</small></button>
+            <button type="button" class="key-swara" data-insert="n "><b>n</b><small>ನಿ</small></button>
+            <button type="button" class="key-mod" data-action="lengthen" title="Lengthen last swara (e.g. s → sa)" data-i18n="keypadDouble">2× Long</button>
+          </div>
+          <div class="keypad-row marks-row">
+            <button type="button" class="key-mark" data-suffix="'" title="Upper octave (Tara sthayi)">' <span data-i18n="keypadOctaveUp">High</span></button>
+            <button type="button" class="key-mark" data-suffix="`" title="Lower octave (Mandra sthayi)">` <span data-i18n="keypadOctaveDown">Low</span></button>
+            <button type="button" class="key-mark" data-wrap="( | ) " title="Double-speed group">( ) <span data-i18n="keypadGroup">Fast</span></button>
+            <button type="button" class="key-mark" data-insert=", " title="1-unit pause">, </button>
+            <button type="button" class="key-mark" data-insert="; " title="2-unit pause">; </button>
+            <button type="button" class="key-mark" data-suffix="~" title="Kampitam">~</button>
+            <button type="button" class="key-mark" data-suffix="^" title="Nokku">^</button>
+            <button type="button" class="key-mark" data-suffix="/" title="Ascending Jaaru">/</button>
+            <button type="button" class="key-mark" data-suffix="\" title="Descending Jaaru">\</button>
+            <button type="button" class="key-mark" data-insert="| " title="Barline">|</button>
+            <button type="button" class="key-mark" data-insert="|| " title="Double barline">||</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="splitter" id="splitter" role="separator" aria-label="Resize composer and score" aria-orientation="vertical" tabindex="0"></div>
+
+    <!-- RIGHT PANE: Engraved Live Score -->
+    <section class="preview-pane" aria-label="Score preview">
+      <div class="score-bar">
+        <div class="score-bar-left">
+          <div class="render-status" id="renderStatus" role="status"><span class="status-dot"></span><span>Ready</span></div>
+          <span class="score-tip" id="scoreTip" data-i18n="clickToPlayHint">Click any swara to play from that note</span>
+        </div>
+        <div class="score-bar-right">
+          <div class="style-switch" role="group" aria-label="Sheet engraving style">
+            <button type="button" class="active" data-sheet-style="book" id="styleBookBtn" data-i18n="styleBook">Book</button>
+            <button type="button" data-sheet-style="grid" id="styleGridBtn" data-i18n="styleGrid">Grid</button>
+            <button type="button" data-sheet-style="classic" id="styleClassicBtn" data-i18n="styleClassic">Classic</button>
+          </div>
+          <select id="scoreScriptQuick" class="quick-script-select" aria-label="Score script">
+            <option value="english">EN</option>
+            <option value="kannada">ಕನ್ನಡ</option>
+            <option value="tamil">தமிழ்</option>
+            <option value="telugu">తెలుగు</option>
+            <option value="sanskrit">संस्कृतम्</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="preview-scroll" id="previewScroll">
+        <div class="preview-canvas" id="previewCanvas">
+          <div id="Workspace" class="Workspace" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="floating-zoom" aria-label="Preview zoom">
+        <button class="zoom-btn" id="zoomOutButton" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+        <button class="zoom-readout" id="zoomResetButton" type="button" title="Fit page to view"><span id="zoomValue">90%</span></button>
+        <button class="zoom-btn" id="zoomInButton" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- SONGS & TEMPLATES LIBRARY DIALOG -->
+  <dialog id="libraryDialog" class="app-dialog library-dialog">
+    <div class="dialog-header">
+      <div>
+        <span class="dialog-kicker" data-i18n="libraryKicker">LOCAL LIBRARY</span>
+        <h2 data-i18n="libraryTitle">Songs &amp; Templates</h2>
+      </div>
+      <button class="btn-icon" id="closeLibraryButton" type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="library-top-actions">
+      <button class="btn-primary sm" id="libSaveCopyBtn" type="button" data-i18n="saveToLibrary">Save copy to My Songs</button>
+      <button class="btn-outline sm" id="libNewBlankBtn" type="button" data-i18n="newBlank">New blank notation</button>
+      <button class="btn-outline sm" id="libOpenFileBtn" type="button" data-i18n="openFile">Open file…</button>
+    </div>
+    <div class="dialog-tabs" role="tablist">
+      <button class="active" data-lib-tab="templates" role="tab" data-i18n="templatesTab">Templates</button>
+      <button data-lib-tab="saved" role="tab" data-i18n="mySongsTab">My Songs</button>
+    </div>
+    <div class="library-content" id="libraryContent"></div>
+  </dialog>
+
+  <!-- NEW NOTATION DIALOG -->
+  <dialog id="newDialog" class="app-dialog">
+    <form method="dialog" id="newForm">
+      <div class="dialog-header">
+        <div>
+          <span class="dialog-kicker" data-i18n="newDialogKicker">START FRESH</span>
+          <h2 data-i18n="newDialogTitle">New notation</h2>
+        </div>
+        <button class="btn-icon dialog-close" value="cancel" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="dialog-body form-grid">
+        <label class="full-width"><span data-i18n="newTitleLabel">Song title</span><input id="newTitle" name="title" required maxlength="120" value="Untitled notation"></label>
+        <label><span data-i18n="tala">Tala</span><select id="newTala" name="tala"></select></label>
+        <label><span data-i18n="speed">Speed</span><select id="newSpeed" name="speed"><option value="0">1 · Slow</option><option value="1" selected>2 · Medium</option><option value="2">3 · Fast</option></select></label>
+        <label><span data-i18n="newTitleSize">Title size</span><select id="newFontSize" name="fontSize"><option>14</option><option>16</option><option>18</option><option selected>20</option><option>22</option><option>24</option></select></label>
+        <label><span data-i18n="speedMarks">Speed lines</span><select id="newSpeedMarks" name="speedMarks"><option value="Below" selected>Below</option><option value="Above">Above</option></select></label>
+        <label><span data-i18n="layout">Layout</span><select id="newLayout" name="layout"><option value="kriti">Kriti</option><option value="varnam">Varnam</option><option value="gitam">Gitam</option></select></label>
+        <label><span data-i18n="width">Width</span><select id="newWidth" name="width"><option value="compact">Compact</option><option value="fullwidth">Full width</option></select></label>
+        <label><span data-i18n="orientation">Page</span><select id="newOrientation" name="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+        <label><span data-i18n="newLyricLang">Score script</span><select id="newLanguage" name="language"><option value="english">English</option><option value="kannada">ಕನ್ನಡ (Kannada)</option><option value="tamil">தமிழ் (Tamil)</option><option value="telugu">తెలుగు (Telugu)</option><option value="sanskrit">संस्कृतम् (Sanskrit)</option></select></label>
+        <label class="checkbox-label full-width"><input id="newIncludeExample" type="checkbox" checked><span data-i18n="newIncludeExample">Include a starter phrase</span></label>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn-outline" value="cancel" data-i18n="cancel">Cancel</button>
+        <button class="btn-primary" id="createSongButton" value="default" data-i18n="createNotation">Create notation</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- NOTATION GUIDE / ASSIST DIALOG -->
+  <dialog id="assistDialog" class="app-dialog assist-dialog">
+    <div class="dialog-header">
+      <div>
+        <span class="dialog-kicker" data-i18n="assistKicker">NOTATION GUIDE</span>
+        <h2 data-i18n="assistTitle">Quick Reference</h2>
+      </div>
+      <button class="btn-icon" id="closeAssistButton" type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="assist-search"><input id="assistSearch" type="search" placeholder="Search directives, swaras, gamakas, or examples…" aria-label="Search notation guide"></div>
+    <div class="dialog-tabs" role="tablist">
+      <button class="active" data-assist-tab="directives" role="tab" data-i18n="assistTabDirectives">Directives</button>
+      <button data-assist-tab="swaras" role="tab" data-i18n="assistTabSwaras">Swaras &amp; Marks</button>
+      <button data-assist-tab="examples" role="tab" data-i18n="assistTabExamples">Examples</button>
+      <button data-assist-tab="kannada" role="tab" data-i18n="assistTabKannada">Kannada Typing</button>
+    </div>
+    <div class="assist-content" id="assistContent"></div>
+    <div class="assist-footer" data-i18n="assistFooter">Click any item to insert it. Press Tab in Text mode for completions.</div>
+  </dialog>
+
+  <!-- ABOUT DIALOG -->
+  <dialog id="aboutDialog" class="app-dialog about-dialog">
+    <div class="dialog-header">
+      <div>
+        <span class="dialog-kicker" data-i18n="aboutKicker">ABOUT</span>
+        <h2 data-i18n="aboutTitle">Swaralipi · CMNT Local</h2>
+      </div>
+      <button class="btn-icon" id="closeAboutButton" type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dialog-body about-content" id="aboutContent"></div>
+  </dialog>
+
+  <!-- Drag & Drop Overlay -->
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <div class="drop-card" data-i18n="dropHint">Drop a .cmnt.txt or legacy .xml file to open</div>
+  </div>
+
+  <input id="fileInput" type="file" accept=".txt,.cmnt,.cmnt.txt,.xml,text/plain,application/xml" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/cmnt/translit/cmtranslit_base.js"></script>
+  <script src="vendor/cmnt/translit/kt.js"></script>
+  <script src="vendor/cmnt/translit/tamil.js"></script>
+  <script src="vendor/cmnt/translit/english.js"></script>
+  <script src="vendor/cmnt/model.js"></script>
+  <script src="vendor/cmnt/view.js"></script>
+  <script src="vendor/cmnt/toolbar.js"></script>
+  <script src="vendor/cmnt/menu.js"></script>
+  <script src="vendor/cmnt/fonts.js"></script>
+  <script src="vendor/cmnt/gamakas.js"></script>
+  <script src="vendor/cmnt/wiky.js"></script>
+  <script src="vendor/cmnt/export-assets.js"></script>
+  <script src="i18n.js"></script>
+  <script src="music.js"></script>
+  <script src="engraver.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
